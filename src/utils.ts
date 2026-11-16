@@ -5,7 +5,24 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-declare global { interface Window { fbq?: any; _fbq?: any; } }
+declare global { interface Window { fbq?: any; _fbq?: any; ttq?: any; TiktokAnalyticsObject?: string; } }
+const TIKTOK_PIXEL_ID = 'DBTDDM3C77U73SF6AJ90';
+function loadTikTokPixel() {
+  if (window.ttq) return;
+  const w = window as any; const t = 'ttq';
+  w.TiktokAnalyticsObject = t; const ttq = (w[t] = w[t] || []);
+  ttq.methods = ['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];
+  ttq.setAndDefer = function (o: any, e: string) { o[e] = function (...args: unknown[]) { o.push([e, ...args]); }; };
+  for (const m of ttq.methods) ttq.setAndDefer(ttq, m);
+  ttq.load = function (e: string, n?: any) {
+    const r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+    ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r; ttq._t = ttq._t || {}; ttq._t[e] = +new Date(); ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+    const s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = r + '?sdkid=' + e + '&lib=' + t;
+    document.head.appendChild(s);
+  };
+  ttq.load(TIKTOK_PIXEL_ID);
+  ttq.page();
+}
 type Consent = 'granted' | 'denied' | null;
 let sessionConsent: Consent | undefined;
 let analyticsInitialized = false;
@@ -37,6 +54,7 @@ export function initializeAnalytics() {
   window.fbq('consent', 'grant');
   window.fbq('init', '1767649204206159');
   window.fbq('track', 'PageView');
+  try { loadTikTokPixel(); } catch { /* Keep site working. */ }
 }
 export function setAnalyticsConsent(granted: boolean) {
   sessionConsent = granted ? 'granted' : 'denied';
@@ -47,6 +65,7 @@ export function setAnalyticsConsent(granted: boolean) {
 export const trackCheckout = (value: number) => {
   if (getStoredConsent() !== 'granted' || !analyticsAllowedHere()) return;
   try { window.fbq?.('track', 'InitiateCheckout', { value, currency: 'ILS' }); } catch { /* Keep checkout available. */ }
+  try { window.ttq?.track('InitiateCheckout', { value, currency: 'ILS', content_id: 'D10AI', content_type: 'product' }); } catch { /* Keep checkout available. */ }
 };
 
 export const SOLO_PAYMENT_URL = "https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3ds.pl?Amount=299&Coin=1&FixTash=False&Info=D10AI&Masof=4502254941&MoreData=True&PageLang=HEB&Postpone=False&Pritim=True&ShowEngTashText=True&Tash=1&UTF8out=True&action=pay&freq=1&heshDesc=%5BD10AI~D10AI~1~299%5D&sendemail=True&tmp=3&signature=0994d7892e98fc94bc6b7ed74da8b493199690c2fb39d11d58cbd9724d4d989c";
