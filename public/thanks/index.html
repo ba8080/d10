@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>תודה על ההזמנה — D10 AI</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #f5f5f7; color: #1d1d1f; }
+    main { max-width: 520px; width: 100%; background: #fff; border-radius: 20px; padding: 36px 28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.06); text-align: center; }
+    .check { width: 64px; height: 64px; border-radius: 50%; background: #e8f7ee; color: #1a8f4c;
+      display: grid; place-items: center; margin: 0 auto 18px; font-size: 32px; }
+    h1 { font-size: 26px; margin: 0 0 10px; }
+    p { line-height: 1.6; margin: 0 0 14px; color: #424245; }
+    ol { text-align: right; line-height: 1.8; padding-inline-start: 22px; color: #424245; margin: 0 0 20px; }
+    a.btn { display: inline-block; background: #ff7a00; color: #fff; text-decoration: none; padding: 12px 22px;
+      border-radius: 999px; font-weight: 600; }
+    small { display: block; margin-top: 18px; color: #86868b; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="check" aria-hidden="true">✓</div>
+    <h1>תודה, ההזמנה התקבלה!</h1>
+    <p>אישור תשלום נשלח למייל שלך. נחזור אליך בקרוב עם פרטי המשלוח.</p>
+    <ol>
+      <li>מורידים את אפליקציית D10 AI מה-App Store.</li>
+      <li>כשהמתאם מגיע — מחברים אותו לשקע ה-OBD ברכב.</li>
+      <li>מתחברים מהאפליקציה ומקבלים הסבר לתקלות בעברית.</li>
+    </ol>
+    <a class="btn" href="/">חזרה לאתר</a>
+    <small>שאלות? <a href="mailto:support@d10.store">support@d10.store</a></small>
+  </main>
+
+  <script>
+  (function () {
+    // Fires a Purchase event once per payment. HYP redirects here only after a successful charge;
+    // if it passes CCode, anything other than 0 is treated as not-paid.
+    var q = new URLSearchParams(location.search);
+    var ccode = q.get('CCode');
+    if (ccode !== null && ccode !== '0') return;
+
+    var amount = parseFloat(q.get('Amount') || '');
+    var value = isFinite(amount) && amount > 0 ? amount : 299;
+    var orderId = q.get('Id') || q.get('Order') || '';
+
+    var dedupeKey = 'd10_purchase_' + (orderId || 'noid_' + value);
+    try { if (localStorage.getItem(dedupeKey)) return; } catch (e) {}
+
+    var consent = null;
+    try { consent = localStorage.getItem('d10_cookie_consent'); } catch (e) {}
+    var host = location.hostname;
+    if (consent !== 'granted' || (host !== 'd10.store' && host !== 'www.d10.store')) return;
+
+    // Meta Pixel
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1767649204206159');
+    fbq('track', 'PageView');
+    fbq('track', 'Purchase', { value: value, currency: 'ILS', content_name: 'D10 AI' },
+        orderId ? { eventID: 'hyp_' + orderId } : undefined);
+
+    // TikTok Pixel — set TIKTOK_PIXEL_ID once the pixel is created in TikTok Ads Manager.
+    var TIKTOK_PIXEL_ID = '';
+    if (TIKTOK_PIXEL_ID) {
+      !function (w, d, t) { w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var a=d.createElement("script");a.type="text/javascript",a.async=!0,a.src=r+"?sdkid="+e+"&lib="+t;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(a,s)}; ttq.load(TIKTOK_PIXEL_ID); ttq.page(); }(window, document, 'ttq');
+      ttq.track('CompletePayment', { value: value, currency: 'ILS', content_id: 'D10AI', content_type: 'product' },
+        orderId ? { event_id: 'hyp_' + orderId } : undefined);
+    }
+
+    try { localStorage.setItem(dedupeKey, '1'); } catch (e) {}
+  })();
+  </script>
+</body>
+</html>
