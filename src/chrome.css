@@ -139,3 +139,11 @@ body.sc-a11y-reduced-motion *, body.sc-a11y-reduced-motion *::before, body.sc-a1
   .sc-purchase-link, .sc-purchase-link svg, .sc-social-links a, .sc-desktop-nav a, .sc-desktop-nav a::after, .sc-menu-toggle, .sc-consent-actions button, .sc-accessibility-trigger { transition: none; }
   .sc-purchase-link:hover, .sc-purchase-link:hover svg, .sc-social-links a:hover { transform: none; }
 }
+
+.sc-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 700px) {
+  .sc-consent { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 11px; }
+  .sc-consent p { flex: 1; font-size: 11px; line-height: 1.5; }
+  .sc-consent-actions { display: flex; gap: 6px; margin-top: 0; flex-shrink: 0; }
+  .sc-consent-actions button { min-height: 34px; padding: 6px 12px; }
+}

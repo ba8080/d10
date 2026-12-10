@@ -143,9 +143,9 @@ export function PurchaseSection() {
               <div className="ps-order-line"><span>משלוח</span><span>ללא עלות</span></div>
               <div className="ps-order-total"><span>סה״כ לתשלום<small>כולל מע״מ</small></span><strong><bdi>₪{selected.price}</bdi></strong></div>
             </div>
-            <a className="button button-primary ps-checkout-button" href={selected.url} target="_blank" rel="noopener noreferrer" onClick={() => trackCheckout(selected.price)}>להזמנה — <bdi>₪{selected.price}</bdi><ArrowLeft size={19} aria-hidden="true" /></a>
+            <a className="button button-primary ps-checkout-button" href={selected.url} onClick={() => trackCheckout(selected.price)}>להזמנה — <bdi>₪{selected.price}</bdi><ArrowLeft size={19} aria-hidden="true" /></a>
             <p className="ps-checkout-note">לאחר השנה הראשונה ניתן לבחור להמשיך במנוי Pro בכ־20 ₪ לחודש. המחיר המדויק יוצג לפני ההצטרפות להמשך המנוי.</p>
-            <p className="ps-checkout-note">מעבר לעמוד התשלום של HYP בחלון חדש</p>
+            <p className="ps-checkout-note">מעבר לעמוד התשלום המאובטח של HYP</p>
             <a className="ps-returns-link" href="#returns">מדיניות ביטולים והחזרות</a>
           </aside>
         </div>

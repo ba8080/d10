@@ -3,6 +3,7 @@ import {
   ArrowLeft, ArrowDown, Check, CircleCheck, Layers3, Move3D,
   Pause, Play, ScanLine, ShieldCheck, Truck, Languages, CreditCard
 } from 'lucide-react';
+import { SOLO_PAYMENT_URL, trackCheckout } from '../utils';
 
 const DeviceScene = lazy(() => import('./DeviceScene'));
 
@@ -35,13 +36,14 @@ export function Hero() {
               D10 AI מסביר לא רק מה קוד התקלה אומר, אלא גם למה הוא יכול להופיע, איך מתקדמים לתיקון וכמה זה עשוי לעלות. בנוסף תוכלו לחפש מוסכים קרובים, לעקוב אחר טיפולים ולראות נתוני רכב — הכול בעברית.
             </p>
             <div className="studio-hero-buttons">
-              <a className="studio-button studio-button-primary" href="#pricing">לגלות את D10 שלי <ArrowLeft size={18} aria-hidden="true" /></a>
-              <a className="studio-button studio-button-secondary" href="#features">הצצה לאבחון <ArrowDown size={17} aria-hidden="true" /></a>
+              <a className="studio-button studio-button-primary" href={SOLO_PAYMENT_URL} onClick={() => trackCheckout(299)}>להזמנה — ₪299 <ArrowLeft size={18} aria-hidden="true" /></a>
+              <a className="studio-button studio-button-secondary" href="#pricing">חבילות לכמה רכבים <ArrowDown size={17} aria-hidden="true" /></a>
             </div>
             <div className="studio-hero-offer">
               <strong dir="ltr">₪299</strong>
               <span>מתאם + מנוי Pro לשנה<br /><b>לאחר שנה: המשך לבחירתך בכ־20 ₪ לחודש.</b></span>
             </div>
+            <p className="studio-hero-fit">✓ מתאים כמעט לכל רכב משנת 2004 ואילך (שקע OBD-II) · <a href="https://wa.me/972552674465" target="_blank" rel="noopener noreferrer">לא בטוחים? שאלו בוואטסאפ</a></p>
           </div>
 
           <div className="studio-device-card">

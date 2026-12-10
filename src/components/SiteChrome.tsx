@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Accessibility, ArrowLeft, Check, ChevronLeft, Facebook, Instagram, Mail, Menu, MessageCircle, RotateCcw, X } from 'lucide-react';
-import { getStoredConsent, setAnalyticsConsent } from '../utils';
+import { getStoredConsent, setAnalyticsConsent, SOLO_PAYMENT_URL, trackCheckout } from '../utils';
 import '../chrome.css';
 
 const navigation = [
@@ -150,11 +150,11 @@ export function ConsentBanner() {
 
   if (!visible) return null;
   return <section ref={bannerRef} className="sc-consent" aria-labelledby="sc-consent-title" dir="rtl">
-    <h2 id="sc-consent-title">הפרטיות שלכם, הבחירה שלכם.</h2>
-    <p>באישורכם, נשתמש בעוגיות למדידה ולפרסום. אפשר לסרב ולעדכן את הבחירה בכל עת בתחתית האתר. <a href="#privacy">מדיניות הפרטיות</a></p>
+    <h2 id="sc-consent-title" className="sc-visually-hidden">הפרטיות שלכם, הבחירה שלכם.</h2>
+    <p>נשתמש בעוגיות למדידה ולפרסום, באישורכם. <a href="#privacy">פרטיות</a></p>
     <div className="sc-consent-actions">
-      <button ref={firstButtonRef} onClick={() => choose(true)}>אישור עוגיות</button>
-      <button onClick={() => choose(false)}>ללא עוגיות פרסום</button>
+      <button ref={firstButtonRef} onClick={() => choose(true)}>אישור</button>
+      <button onClick={() => choose(false)}>סירוב</button>
     </div>
   </section>;
 }
@@ -175,7 +175,7 @@ export function MobilePurchaseBar({ hidden = false }: { hidden?: boolean }) {
   if (!visible) return null;
   return <aside className="sc-mobile-purchase" aria-label="בחירת חבילה" dir="rtl">
     <div className="sc-mobile-price"><strong dir="ltr">₪299</strong><span>מתאם + Pro לשנה</span></div>
-    <a className="sc-purchase-link" href="#pricing">לבחירת החבילה <ArrowLeft size={16} aria-hidden="true" /></a>
+    <a className="sc-purchase-link" href={SOLO_PAYMENT_URL} onClick={() => trackCheckout(299)}>להזמנה <ArrowLeft size={16} aria-hidden="true" /></a>
   </aside>;
 }
 
