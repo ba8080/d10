@@ -73,3 +73,10 @@ export const SOLO_PAYMENT_URL = "https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3d
 export const FAMILY_PAYMENT_URL = "https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3ds.pl?Amount=717&Coin=1&FixTash=False&Info=D10_3_bunddle&Masof=4502254941&MoreData=True&PageLang=HEB&Postpone=False&Pritim=True&ShowEngTashText=True&Tash=1&UTF8out=True&action=pay&freq=1&heshDesc=%5B3x~D10_3_bunddle~3~239%5D&sendemail=True&tmp=1&signature=da705b380753b049004ea69ad5152e0f0ba447a1cc89eb71fae15c6aa0876c9f";
 
 export const ULTIMATE_PAYMENT_URL = "https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3ds.pl?Amount=800&Coin=1&FixTash=False&Info=D10_4_bunddle&Masof=4502254941&MoreData=True&PageLang=HEB&Postpone=False&ShowEngTashText=True&Tash=1&UTF8out=True&action=pay&freq=1&sendemail=True&tmp=1&signature=e4be36b9fd6a9f887aca12fbaae6d85770913acc40622940f310c070f3d0cd4f";
+
+export const WHATSAPP_ORDER_URL = `https://wa.me/972552674465?text=${encodeURIComponent('היי, אני רוצה להזמין D10 AI (מתאם + Pro לשנה ב-299 ₪)')}`;
+export const trackWhatsAppOrder = () => {
+  if (getStoredConsent() !== 'granted' || !analyticsAllowedHere()) return;
+  try { window.fbq?.('track', 'Contact'); } catch { /* Keep link working. */ }
+  try { window.ttq?.track('Contact'); } catch { /* Keep link working. */ }
+};
