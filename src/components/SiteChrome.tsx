@@ -98,7 +98,7 @@ export function Footer() {
         <small>© {new Date().getFullYear()} D10. כל הזכויות שמורות.</small>
         <nav className="sc-legal-links" aria-label="מידע משפטי ופרטיות">
           <a href="#privacy">מדיניות פרטיות</a>
-          <a href="#terms">תנאי שימוש</a>
+          <a href="/terms/">תקנון ותנאי שימוש</a>
           <a href="#returns">ביטולים והחזרות</a>
           <a href="#accessibility">נגישות</a>
           <button onClick={() => window.dispatchEvent(new CustomEvent('d10:privacy-settings'))}>העדפות עוגיות</button>

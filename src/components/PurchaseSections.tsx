@@ -149,6 +149,7 @@ export function PurchaseSection() {
             <p className="ps-checkout-note">🚚 משלוח חינם תוך 3–4 ימי עסקים · ↩️ 14 יום לביטול העסקה</p>
             <a className="ps-returns-link" href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" onClick={trackWhatsAppOrder}>מעדיפים להזמין בוואטסאפ?</a>
             <a className="ps-returns-link" href="#returns">מדיניות ביטולים והחזרות</a>
+            <p className="ps-checkout-note">ההזמנה כפופה ל<a className="ps-returns-link" href="/terms/" target="_blank" rel="noopener noreferrer">תקנון</a></p>
           </aside>
         </div>
       </div>
