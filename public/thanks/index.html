@@ -28,8 +28,8 @@
   <main>
     <div class="check" aria-hidden="true">✓</div>
     <h1>תודה, ההזמנה התקבלה!</h1>
-    <p>אישור תשלום נשלח למייל שלך. <strong>צעד אחרון:</strong> שלחו לנו כתובת למשלוח, והמתאם יוצא אליכם תוך 3–4 ימי עסקים.</p>
-    <p><a class="btn wa" id="wa-ship" href="https://wa.me/972552674465" target="_blank" rel="noopener noreferrer">שליחת כתובת למשלוח בוואטסאפ</a></p>
+    <p>אישור תשלום נשלח למייל שלך. המתאם יוצא לכתובת שמסרתם ויגיע תוך 3–4 ימי עסקים.</p>
+    <p><a class="btn wa" id="wa-ship" href="https://wa.me/972552674465" target="_blank" rel="noopener noreferrer">שאלה על ההזמנה? כתבו לנו בוואטסאפ</a></p>
     <ol>
       <li>מורידים את אפליקציית D10 AI מה-App Store.</li>
       <li>כשהמתאם מגיע — מחברים אותו לשקע ה-OBD ברכב.</li>
@@ -42,7 +42,7 @@
   <script>
   (function () {
     var qs = new URLSearchParams(location.search); var oid = qs.get('Id') || qs.get('Order') || '';
-    var msg = 'היי, שילמתי על D10 AI' + (oid ? ' (הזמנה ' + oid + ')' : '') + '. כתובת למשלוח:\nשם מלא:\nרחוב ומספר:\nעיר:\nטלפון:';
+    var msg = 'היי, שילמתי על D10 AI' + (oid ? ' (הזמנה ' + oid + ')' : '') + '. יש לי שאלה:';
     var wa = document.getElementById('wa-ship'); if (wa) wa.href = 'https://wa.me/972552674465?text=' + encodeURIComponent(msg);
   })();
   (function () {

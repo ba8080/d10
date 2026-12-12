@@ -3,7 +3,7 @@ import {
   ArrowLeft, ArrowDown, Check, CircleCheck, Layers3, Move3D,
   Pause, Play, ScanLine, ShieldCheck, Truck, Languages, CreditCard
 } from 'lucide-react';
-import { SOLO_PAYMENT_URL, trackCheckout, WHATSAPP_ORDER_URL, trackWhatsAppOrder } from '../utils';
+import { SALES_PAGE_URL, trackCheckout, WHATSAPP_ORDER_URL, trackWhatsAppOrder } from '../utils';
 
 const DeviceScene = lazy(() => import('./DeviceScene'));
 
@@ -36,7 +36,7 @@ export function Hero() {
               D10 AI מסביר לא רק מה קוד התקלה אומר, אלא גם למה הוא יכול להופיע, איך מתקדמים לתיקון וכמה זה עשוי לעלות. בנוסף תוכלו לחפש מוסכים קרובים, לעקוב אחר טיפולים ולראות נתוני רכב — הכול בעברית.
             </p>
             <div className="studio-hero-buttons">
-              <a className="studio-button studio-button-primary" href={SOLO_PAYMENT_URL} onClick={() => trackCheckout(299)}>להזמנה — ₪299 <ArrowLeft size={18} aria-hidden="true" /></a>
+              <a className="studio-button studio-button-primary" href={SALES_PAGE_URL} onClick={() => trackCheckout(299)}>להזמנה — ₪299 <ArrowLeft size={18} aria-hidden="true" /></a>
               <a className="studio-button studio-button-secondary" href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" onClick={trackWhatsAppOrder}>להזמנה בוואטסאפ</a>
             </div>
             <p className="studio-hero-trust">🚚 משלוח חינם עד הבית תוך 3–4 ימי עסקים · ↩️ 14 יום לביטול העסקה · <a href="#pricing">חבילות לכמה רכבים</a></p>

@@ -80,3 +80,6 @@ export const trackWhatsAppOrder = () => {
   try { window.fbq?.('track', 'Contact'); } catch { /* Keep link working. */ }
   try { window.ttq?.track('Contact'); } catch { /* Keep link working. */ }
 };
+
+/** HYP sales page: package choice + shipping address are collected there. */
+export const SALES_PAGE_URL = 'https://stage.hyp.co.il/sp/?key=a4bfc6a0-11c1-4446-99e3-3805a57323aa&id=13891';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowUpLeft, CarFront, Check, ChevronDown, MessageCircle, Package, PlugZap, ShieldCheck, Smartphone, Truck } from 'lucide-react';
-import { FAMILY_PAYMENT_URL, SOLO_PAYMENT_URL, ULTIMATE_PAYMENT_URL, trackCheckout, WHATSAPP_ORDER_URL, trackWhatsAppOrder } from '../utils';
+import { FAMILY_PAYMENT_URL, SOLO_PAYMENT_URL, ULTIMATE_PAYMENT_URL, trackCheckout, WHATSAPP_ORDER_URL, trackWhatsAppOrder, SALES_PAGE_URL } from '../utils';
 import '../purchase.css';
 
 const WHATSAPP_NUMBER = '972552674465';
@@ -143,9 +143,9 @@ export function PurchaseSection() {
               <div className="ps-order-line"><span>משלוח</span><span>ללא עלות</span></div>
               <div className="ps-order-total"><span>סה״כ לתשלום<small>כולל מע״מ</small></span><strong><bdi>₪{selected.price}</bdi></strong></div>
             </div>
-            <a className="button button-primary ps-checkout-button" href={selected.url} onClick={() => trackCheckout(selected.price)}>להזמנה — <bdi>₪{selected.price}</bdi><ArrowLeft size={19} aria-hidden="true" /></a>
+            <a className="button button-primary ps-checkout-button" href={SALES_PAGE_URL} onClick={() => trackCheckout(selected.price)}>להזמנה — <bdi>₪{selected.price}</bdi><ArrowLeft size={19} aria-hidden="true" /></a>
             <p className="ps-checkout-note">לאחר השנה הראשונה ניתן לבחור להמשיך במנוי Pro בכ־20 ₪ לחודש. המחיר המדויק יוצג לפני ההצטרפות להמשך המנוי.</p>
-            <p className="ps-checkout-note">מעבר לעמוד התשלום המאובטח של HYP. מיד אחרי התשלום נבקש כתובת למשלוח.</p>
+            <p className="ps-checkout-note">בעמוד הבא (HYP, מאובטח) בוחרים חבילה וממלאים כתובת למשלוח.</p>
             <p className="ps-checkout-note">🚚 משלוח חינם תוך 3–4 ימי עסקים · ↩️ 14 יום לביטול העסקה</p>
             <a className="ps-returns-link" href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" onClick={trackWhatsAppOrder}>מעדיפים להזמין בוואטסאפ?</a>
             <a className="ps-returns-link" href="#returns">מדיניות ביטולים והחזרות</a>

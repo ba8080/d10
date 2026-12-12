@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Accessibility, ArrowLeft, Check, ChevronLeft, Facebook, Instagram, Mail, Menu, MessageCircle, RotateCcw, X } from 'lucide-react';
-import { getStoredConsent, setAnalyticsConsent, SOLO_PAYMENT_URL, trackCheckout } from '../utils';
+import { getStoredConsent, setAnalyticsConsent, SALES_PAGE_URL, trackCheckout } from '../utils';
 import '../chrome.css';
 
 const navigation = [
@@ -175,7 +175,7 @@ export function MobilePurchaseBar({ hidden = false }: { hidden?: boolean }) {
   if (!visible) return null;
   return <aside className="sc-mobile-purchase" aria-label="בחירת חבילה" dir="rtl">
     <div className="sc-mobile-price"><strong dir="ltr">₪299</strong><span>מתאם + Pro לשנה</span></div>
-    <a className="sc-purchase-link" href={SOLO_PAYMENT_URL} onClick={() => trackCheckout(299)}>להזמנה <ArrowLeft size={16} aria-hidden="true" /></a>
+    <a className="sc-purchase-link" href={SALES_PAGE_URL} onClick={() => trackCheckout(299)}>להזמנה <ArrowLeft size={16} aria-hidden="true" /></a>
   </aside>;
 }
 
