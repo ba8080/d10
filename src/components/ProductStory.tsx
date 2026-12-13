@@ -1,5 +1,6 @@
 import { useState, useRef, type KeyboardEvent } from 'react';
 import { ArrowLeft, ArrowUpLeft, Check, CheckCheck, Activity, ScanLine, Wrench, Cable, Smartphone, MessageCircle, Truck, ShieldCheck, CreditCard, Languages, CircleHelp, Gauge, Battery, Thermometer, Bluetooth, ChevronDown, MapPin, Wallet } from 'lucide-react';
+import { OrderLink } from './OrderLink';
 
 const experiences = [
   {id:'diagnostics', Icon:ScanLine, number:'01', title:'מה אומרת נורת המנוע?', short:'אבחון תקלות', text:'סיבות אפשריות, שאלות למוסך והערכת עלות לתיקון.'},
@@ -75,17 +76,17 @@ export function ProductExperience() {
       </div>
       <AppDemo active={active}/>
     </div>
-    <div className="more-capabilities"><span>עוד באפליקציה</span><div><Battery size={16}/> נתוני מצבר</div><div><CircleHelp size={16}/> מדריך נורות</div><div><Languages size={16}/> עברית ואנגלית</div><a href="#compatibility">מה מתאים לרכב שלי? <ArrowLeft size={15}/></a></div>
+    <div className="more-capabilities"><span>עוד באפליקציה</span><div><Battery size={16}/> נתוני מצבר</div><div><CircleHelp size={16}/> מדריך נורות</div><div><Languages size={16}/> עברית ואנגלית</div><a href="#pricing">לחבילות ולמחירים <ArrowLeft size={15}/></a></div>
   </section>;
 }
 export function HowItWorks() {
   return <section className="how-section" id="how" aria-labelledby="how-title"><div className="shell">
-    <div className="section-heading"><div><span className="eyebrow">התקנה ושימוש</span><h2 className="section-title" id="how-title">איך זה עובד?</h2></div><a href="#compatibility" className="text-link">נתחיל מבדיקת התאמה <ArrowLeft size={18}/></a></div>
+    <div className="section-heading"><div><span className="eyebrow">התקנה ושימוש</span><h2 className="section-title" id="how-title">איך זה עובד?</h2></div><OrderLink className="text-link" /></div>
     <div className="steps-grid">
       {[{Icon:Cable,num:'01',title:'מחברים פעם אחת',description:'כשהרכב כבוי מחברים את D10 לשקע האבחון OBD-II, שנמצא בדרך כלל מתחת להגה. בשימוש יומיומי משאירים אותו מחובר.',detail:'בחנייה ארוכה מומלץ לנתק.'},{Icon:Smartphone,num:'02',title:'מקשרים לטלפון',description:'מתקינים את אפליקציית D10, מפעילים Bluetooth ועוקבים אחר ההנחיות לחיבור הראשוני.',detail:'הצוות זמין לעזרה בוואטסאפ.'},{Icon:MessageCircle,num:'03',title:'סורקים בחנייה',description:'כשהרכב חונה במקום בטוח, סורקים באפליקציה ומקבלים הסבר בעברית על קוד התקלה ועל מה שכדאי לבדוק במוסך.',detail:'המידע תלוי בדגם הרכב.'}].map(({Icon,num,title,description,detail})=><article className="step" key={num}><div className="step-top"><span>{num}</span><Icon size={29} strokeWidth={1.3}/></div><h3>{title}</h3><p>{description}</p><span className="step-detail">{detail}</span></article>)}
     </div>
   </div></section>;
 }
 export function FinalInvitation() {
-  return <section className="final-invitation shell"><div><span className="eyebrow">מתאם ומנוי Pro לשנה · משלוח חינם</span><h2>מחברים פעם אחת.<br/><span>מגיעים מוכנים למוסך.</span></h2><a className="button button-primary" href="#pricing">לבחירת חבילה <ArrowLeft size={18}/></a></div><div className="final-monogram" aria-hidden="true" dir="ltr">D10<span>AI</span></div></section>;
+  return <section className="final-invitation shell"><div><span className="eyebrow">מתאם ומנוי Pro לשנה · משלוח חינם</span><h2>מחברים פעם אחת.<br/><span>מגיעים מוכנים למוסך.</span></h2><OrderLink className="button button-primary" /></div><div className="final-monogram" aria-hidden="true" dir="ltr">D10<span>AI</span></div></section>;
 }

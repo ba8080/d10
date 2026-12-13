@@ -173,7 +173,6 @@ body{background:#fff;color:#1d1d1f}
 .ps-package-code,.ps-package-description,.ps-package-price>span{color:#6e6e73}
 .ps-package-selected .ps-package-code,.ps-package-saving{color:#0067cf}
 .ps-package-price>strong,.ps-package-selected .ps-package-price>strong{color:#1d1d1f;text-shadow:none}
-.ps-package-help a{color:#0071e3}
 .ps-order-label{color:#86868b}
 .ps-order-label>span:first-child{color:#0071e3}
 .ps-product-symbol{color:#0071e3;background:linear-gradient(145deg,#eff6ff,#d7e9ff);border-color:#bedaff;box-shadow:4px 5px 0 #d2e3f8,7px 10px 18px #1d1d1f12}

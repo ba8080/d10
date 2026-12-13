@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Languages, MessageCircle, Play, Rotate3D, ShieldCheck, Truck, CalendarCheck, X } from 'lucide-react';
+import { CircleCheck, Languages, MessageCircle, Play, Rotate3D, ShieldCheck, Truck, CalendarCheck, X } from 'lucide-react';
 import { useSelectedPackage, getOrderWhatsAppUrl } from '../packages';
 import { trackWhatsAppOrder } from '../utils';
 import { OrderLink } from './OrderLink';
+import { VehicleCoverage } from './VehicleCoverage';
 import { ProductViewer } from './ProductViewer';
 
 type Preview = 'film' | 'device';
@@ -66,7 +67,11 @@ export function Hero() {
           </button>
         </div>
         <div className="store-offer">
-          <p className="store-intro">מתאם <bdi>D10</bdi> נשאר מחובר לרכב. כשהרכב חונה, סורקים מהטלפון ומקבלים הסבר בעברית על התקלה והערכת מחיר לתיקון.</p>
+          <p className="store-coverage">
+            <CircleCheck size={21} strokeWidth={2.3} aria-hidden="true" />
+            <strong><VehicleCoverage /></strong>
+          </p>
+          <p className="store-intro">משאירים את <bdi>D10</bdi> מחובר לשקע האבחון ברכב. בחניה סורקים בטלפון ומקבלים הסבר בעברית על התקלה והערכת מחיר לתיקון.</p>
           <p className="store-contents">
             {selected.quantity === 1 ? 'מתאם + מנוי Pro לשנה' : selected.description} <span>·</span> ללא חידוש אוטומטי
           </p>
@@ -78,7 +83,7 @@ export function Hero() {
             </button>
           </div>
           <div className="store-help">
-            <a href="#compatibility">מתאים לרכב שלי?</a>
+            <a href="#compatibility">מידע לפי דגם</a>
             <a href={getOrderWhatsAppUrl(selected)} onClick={trackWhatsAppOrder} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={16} aria-hidden="true" /> הזמנה בוואטסאפ
             </a>

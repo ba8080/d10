@@ -85,7 +85,7 @@ export function Footer() {
         <div className="sc-footer-column">
           <h2>להכיר את D10</h2>
           <a href="#features">מה מקבלים</a>
-          <a href="#compatibility">בדיקת תאימות לרכב</a>
+          <a href="#compatibility">חיבור לרכב ולטלפון</a>
           <a href="#pricing">בחירת חבילה</a>
           <a href="#faq">שאלות נפוצות</a>
         </div>
@@ -93,7 +93,7 @@ export function Footer() {
           <h2>כאן בשבילכם</h2>
           <a href="https://wa.me/972552674465" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" /> דברו איתנו בוואטסאפ</a>
           <a href="mailto:support@d10.store"><Mail size={16} aria-hidden="true" /><span dir="ltr">support@d10.store</span></a>
-          <p>מתלבטים אם זה מתאים לרכב שלכם?<br />נשמח לעזור לפני ההזמנה.</p>
+          <p>נשמח לעזור בהזמנה ובחיבור לרכב.</p>
         </div>
       </div>
       <div className="sc-footer-bottom">
@@ -166,12 +166,16 @@ export function MobilePurchaseBar({ hidden = false }: { hidden?: boolean }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const hero = document.querySelector('.store-actions');
-    const checkout = document.querySelector('.ps-checkout-button');
-    if (hidden || !hero || !checkout) return;
+    if (hidden || !hero) return;
+    const orderButtons = Array.from(document.querySelectorAll(
+      '.ps-checkout-button, .ps-compatibility-copy .store-order, .final-invitation .button-primary'
+    ));
     const update = () => {
-      const order = checkout.getBoundingClientRect();
-      setVisible(hero.getBoundingClientRect().bottom < 68 &&
-        (order.top >= window.innerHeight || order.bottom <= 68));
+      const headerBottom = 68;
+      setVisible(hero.getBoundingClientRect().bottom < headerBottom && !orderButtons.some(button => {
+        const order = button.getBoundingClientRect();
+        return order.top < window.innerHeight && order.bottom > headerBottom;
+      }));
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
