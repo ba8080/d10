@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Header, Footer, ConsentBanner, MobilePurchaseBar, AccessibilityControls } from './components/SiteChrome';
+import { Header, Footer, ConsentBanner, MobilePurchaseBar } from './components/SiteChrome';
 import { ProductExperience, HowItWorks, FinalInvitation } from './components/ProductStory';
 import { CompatibilitySection, PurchaseSection, FAQSection } from './components/PurchaseSections';
 import { PrivacyPolicy, TermsOfUse, AccessibilityStatement, ReturnsCancellationPolicy } from './components/LegalPages';
 import { initializeAnalytics } from './utils';
 import { Hero } from './components/TechHero';
-import { StudioOverview } from './components/StudioOverview';
 import { useScrollReveal } from './useScrollReveal';
 
 const legalPages = { privacy: PrivacyPolicy, terms: TermsOfUse, accessibility: AccessibilityStatement, returns: ReturnsCancellationPolicy };
@@ -22,7 +21,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', update);
   }, []);
   useEffect(() => {
-    document.title = LegalContent ? `${titles[hash]} | D10 AI` : 'D10 AI — הרכב שלך. עכשיו מחובר אליך.';
+    document.title = LegalContent ? `${titles[hash]} | D10 AI` : 'D10 AI | מחברים פעם אחת. מגיעים מוכנים למוסך.';
     const frame = requestAnimationFrame(() => {
       if (LegalContent || !hash || hash === 'home') {
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -39,10 +38,16 @@ export default function App() {
     <Header />
     <main id="main-content" tabIndex={-1}>
       {LegalContent ? <LegalContent /> : <>
-        <Hero /><StudioOverview /><ProductExperience /><HowItWorks /><CompatibilitySection /><PurchaseSection /><FAQSection /><FinalInvitation />
+        <Hero />
+        <ProductExperience />
+        <HowItWorks />
+        <PurchaseSection />
+        <CompatibilitySection />
+        <FAQSection />
+        <FinalInvitation />
         <div className="product-note shell">D10 מספק מידע על הרכב ואינו תחליף לבדיקה מקצועית. זמינות הנתונים והיכולות משתנה בהתאם לרכב. יש להשתמש באפליקציה רק כשהרכב עומד במקום בטוח.</div>
       </>}
     </main>
-    <Footer /><MobilePurchaseBar hidden={!!LegalContent} /><ConsentBanner /><AccessibilityControls />
+    <Footer /><MobilePurchaseBar hidden={!!LegalContent} /><ConsentBanner />
   </div>;
 }

@@ -2,7 +2,7 @@ import { useState, useRef, type KeyboardEvent } from 'react';
 import { ArrowLeft, ArrowUpLeft, Check, CheckCheck, Activity, ScanLine, Wrench, Cable, Smartphone, MessageCircle, Truck, ShieldCheck, CreditCard, Languages, CircleHelp, Gauge, Battery, Thermometer, Bluetooth, ChevronDown, MapPin, Wallet } from 'lucide-react';
 
 const experiences = [
-  {id:'diagnostics', Icon:ScanLine, number:'01', title:'אבחון חכם. לא רק קריאת קוד.', short:'אבחון תקלות', text:'למה התקלה קרתה, מה אפשר לעשות, כמה עשוי לעלות התיקון ואיפה אפשר לחפש מוסך קרוב.'},
+  {id:'diagnostics', Icon:ScanLine, number:'01', title:'מה אומרת נורת המנוע?', short:'אבחון תקלות', text:'סיבות אפשריות, שאלות למוסך והערכת עלות לתיקון.'},
   {id:'live', Icon:Activity, number:'02', title:'כל הנתונים, במבט אחד.', short:'נתוני רכב', text:'סל״ד, טמפרטורה ונתוני מצבר — מרוכזים בתצוגה נוחה. הנתונים הזמינים תלויים בדגם הרכב.'},
   {id:'maintenance', Icon:Wrench, number:'03', title:'גם לטיפול הבא יש מקום.', short:'מעקב טיפולים', text:'מרכזים את היסטוריית הטיפולים והתזכורות, ושומרים את הדברים שחשוב לזכור במקום אחד.'},
 ];
@@ -12,7 +12,7 @@ function AppDemo({ active }: { active:number }) {
     <div className="demo-stage-label"><span className="eyebrow">כל המידע. ממש כאן.</span><span dir="ltr">LIVE INTERFACE / DEMO</span></div>
     <div className="app-window">
       <div className="app-header"><span className="app-logo" dir="ltr">D10<span>AI</span></span><span className="app-connected"><Bluetooth size={12}/> תצוגה לדוגמה</span><span className="app-avatar" aria-hidden="true">ד</span></div>
-      <div className="app-car"><div><span>הרכב שלי</span><strong>הכול מתחיל בלהבין.</strong></div><div className="car-icon"><Gauge size={27} strokeWidth={1.3}/></div></div>
+      <div className="app-car"><div><span>הרכב שלי</span><strong>מידע מהרכב</strong></div><div className="car-icon"><Gauge size={27} strokeWidth={1.3}/></div></div>
       <div className="app-tabs" aria-hidden="true">{experiences.map((item,i)=><span className={active===i?'active':''} key={item.id}>{item.short}</span>)}</div>
       {experiences.map((item,index)=><div className="app-panel" id={`experience-${item.id}`} key={item.id} role="tabpanel" hidden={active!==index} aria-labelledby={`tab-${item.id}`} tabIndex={0}>
         {index===0 && <>
@@ -21,9 +21,9 @@ function AppDemo({ active }: { active:number }) {
             <div className="diagnostic-top"><span className="engine-icon"><ScanLine size={23}/></span><span className="status-tag">מומלץ לבדוק במוסך</span></div>
             <span className="app-label">קוד תקלה <bdi dir="ltr">P0420</bdi></span>
             <h3>יעילות הממיר הקטליטי נמוכה</h3>
-            <p>הרכב מזהה ירידה ביעילות מערכת הפחתת הפליטות. לא בהכרח צריך להחליף ממיר: ייתכן שהגורם הוא דליפת פליטה או חיישן.</p>
+            <p>הרכב מזהה ירידה ביעילות מערכת הפחתת הפליטות. הסיבה יכולה להיות גם דליפת פליטה או חיישן תקול.</p>
             <button className="report-button" onClick={()=>setExpanded(!expanded)} aria-expanded={expanded} aria-controls="sample-report">
-              {expanded?'סגירת ניתוח התקלה':'למה זה קרה, איך מתקנים וכמה זה עולה?'}<ArrowLeft size={16}/>
+              {expanded?'סגירת ניתוח התקלה':'מה לבדוק וכמה זה יכול לעלות?'}<ArrowLeft size={16}/>
             </button>
             <div className="sample-report" id="sample-report" hidden={!expanded}>
               <strong>מה הסיבות האפשריות?</strong>
@@ -31,9 +31,9 @@ function AppDemo({ active }: { active:number }) {
               <strong>מה כדאי לעשות?</strong>
               <p>מבקשים מהמוסך לבדוק קודים נוספים, נזילות ונתוני חיישנים לפני שמחליפים חלק.</p>
               <strong><Wallet size={12} aria-hidden="true" style={{display:'inline',verticalAlign:'middle'}}/> כמה זה עשוי לעלות?</strong>
-              <p>החלפת חיישן חמצן: <bdi>₪600–1,400</bdi>. ממיר קטליטי (חלק בלבד): <bdi>₪1,500–7,000+</bdi>.</p>
+              <p>החלפת חיישן חמצן עשויה לעלות <bdi>₪600–1,400</bdi>. ממיר קטליטי (חלק בלבד) עשוי לעלות <bdi>₪1,500–7,000+</bdi>.</p>
               <a className="demo-garage-link" href="https://www.google.com/maps/search/?api=1&query=%D7%9E%D7%95%D7%A1%D7%9A%20%D7%93%D7%99%D7%90%D7%92%D7%A0%D7%95%D7%A1%D7%98%D7%99%D7%A7%D7%94%20%D7%A8%D7%9B%D7%91" target="_blank" rel="noopener noreferrer"><MapPin size={14} aria-hidden="true" /> חיפוש מוסך ב־Google Maps <ArrowUpLeft size={13} aria-hidden="true"/></a>
-              <small>טווחי מחיר לדוגמה בלבד; תלויים בדגם, בעבודה ובמע״מ. אין להסיק מהקוד לבדו מהו החלק התקול.</small>
+              <small>טווחי המחיר להמחשה בלבד והם תלויים בדגם, בעבודה ובמע״מ. אין להסיק מהקוד לבדו מהו החלק התקול.</small>
             </div>
           </div>
           <div className="app-hint"><CircleHelp size={15}/><span>מבינים את הגורמים, את הפעולות האפשריות ואת טווחי המחיר — לא רק את הקוד.</span></div>
@@ -68,24 +68,24 @@ export function ProductExperience() {
     event.preventDefault();setActive(next);tabs.current[next]?.focus();
   }
   return <section className="experience-section shell" id="features" aria-labelledby="experience-title">
-    <div className="section-heading"><div><span className="eyebrow" dir="ltr">THE D10 EXPERIENCE</span><h2 className="section-title" id="experience-title">המכונית שלך.<br/>הרבה יותר מובנת.</h2></div><p>הצצה אינטראקטיבית לאפליקציה: קודי תקלות, נתונים בזמן אמת ומעקב טיפולים. הכול במקום אחד.</p></div>
+    <div className="section-heading"><div><span className="eyebrow">הדגמה אינטראקטיבית</span><h2 className="section-title" id="experience-title">מה רואים באפליקציה?</h2></div><p>בחרו תצוגה ונסו את האפליקציה לדוגמה לפני שמזמינים.</p></div>
     <div className="experience-layout">
       <div className="experience-options" role="tablist" aria-label="בחרו יכולת להדגמה" aria-orientation="vertical">
         {experiences.map(({id,Icon,number,title,text},index)=><button key={id} ref={el=>{tabs.current[index]=el;}} id={`tab-${id}`} role="tab" aria-selected={active===index} aria-controls={`experience-${id}`} tabIndex={active===index?0:-1} onKeyDown={event=>onTabKey(event,index)} onClick={()=>setActive(index)} className={`experience-option ${active===index?'selected':''}`}><div className="experience-option-top"><Icon size={22} strokeWidth={1.5}/><span>{number}</span></div><h3>{title}</h3><p>{text}</p><span className="experience-see">לצפייה בהדגמה <ArrowLeft size={15}/></span></button>)}
       </div>
       <AppDemo active={active}/>
     </div>
-    <div className="more-capabilities"><span>ויש עוד מקום לדברים החשובים</span><div><Battery size={16}/> נתוני מצבר</div><div><CircleHelp size={16}/> מדריך נורות</div><div><Languages size={16}/> עברית ואנגלית</div><a href="#compatibility">מה מתאים לרכב שלי? <ArrowLeft size={15}/></a></div>
+    <div className="more-capabilities"><span>עוד באפליקציה</span><div><Battery size={16}/> נתוני מצבר</div><div><CircleHelp size={16}/> מדריך נורות</div><div><Languages size={16}/> עברית ואנגלית</div><a href="#compatibility">מה מתאים לרכב שלי? <ArrowLeft size={15}/></a></div>
   </section>;
 }
 export function HowItWorks() {
   return <section className="how-section" id="how" aria-labelledby="how-title"><div className="shell">
-    <div className="section-heading"><div><span className="eyebrow" dir="ltr">PLUG IN. CONNECT. UNDERSTAND.</span><h2 className="section-title" id="how-title">מתחברים.<br/>מתקדמים.</h2></div><a href="#compatibility" className="text-link">נתחיל מבדיקת התאמה <ArrowLeft size={18}/></a></div>
+    <div className="section-heading"><div><span className="eyebrow">התקנה ושימוש</span><h2 className="section-title" id="how-title">איך זה עובד?</h2></div><a href="#compatibility" className="text-link">נתחיל מבדיקת התאמה <ArrowLeft size={18}/></a></div>
     <div className="steps-grid">
-      {[{Icon:Cable,num:'01',title:'מחברים לרכב.',description:'מחברים את המתאם לשקע ה־OBD2, שנמצא בדרך כלל מתחת להגה. בהתאם להוראות ההתקנה של המוצר.',detail:'מתאם קטן. חיבור פשוט.'},{Icon:Smartphone,num:'02',title:'פותחים את האפליקציה.',description:'מורידים את אפליקציית D10 ומבצעים את החיבור הראשוני לפי ההנחיות. הצוות שלנו כאן אם צריך עזרה.',detail:'כל החוויה בעברית.'},{Icon:MessageCircle,num:'03',title:'מתחילים להבין.',description:'מפעילים סריקה כשהרכב עומד במקום בטוח, ומקבלים את המידע הזמין מהרכב בתצוגה ברורה.',detail:'המידע מגיע אליכם.'}].map(({Icon,num,title,description,detail})=><article className="step" key={num}><div className="step-top"><span>{num}</span><Icon size={29} strokeWidth={1.3}/></div><h3>{title}</h3><p>{description}</p><span className="step-detail">{detail}</span></article>)}
+      {[{Icon:Cable,num:'01',title:'מחברים פעם אחת',description:'כשהרכב כבוי מחברים את D10 לשקע האבחון OBD-II, שנמצא בדרך כלל מתחת להגה. בשימוש יומיומי משאירים אותו מחובר.',detail:'בחנייה ארוכה מומלץ לנתק.'},{Icon:Smartphone,num:'02',title:'מקשרים לטלפון',description:'מתקינים את אפליקציית D10, מפעילים Bluetooth ועוקבים אחר ההנחיות לחיבור הראשוני.',detail:'הצוות זמין לעזרה בוואטסאפ.'},{Icon:MessageCircle,num:'03',title:'סורקים בחנייה',description:'כשהרכב חונה במקום בטוח, סורקים באפליקציה ומקבלים הסבר בעברית על קוד התקלה ועל מה שכדאי לבדוק במוסך.',detail:'המידע תלוי בדגם הרכב.'}].map(({Icon,num,title,description,detail})=><article className="step" key={num}><div className="step-top"><span>{num}</span><Icon size={29} strokeWidth={1.3}/></div><h3>{title}</h3><p>{description}</p><span className="step-detail">{detail}</span></article>)}
     </div>
   </div></section>;
 }
 export function FinalInvitation() {
-  return <section className="final-invitation shell"><div><span className="eyebrow" dir="ltr">READY FOR YOUR NEXT UPGRADE?</span><h2>הנסיעה הבאה שלך.<br/><span>ברמה אחרת.</span></h2><a className="button button-primary" href="#pricing">בואו להכיר את ה־D10 שלכם <ArrowLeft size={18}/></a></div><div className="final-monogram" aria-hidden="true" dir="ltr">D10<span>AI</span></div></section>;
+  return <section className="final-invitation shell"><div><span className="eyebrow">מתאם ומנוי Pro לשנה · משלוח חינם</span><h2>מחברים פעם אחת.<br/><span>מגיעים מוכנים למוסך.</span></h2><a className="button button-primary" href="#pricing">לבחירת חבילה <ArrowLeft size={18}/></a></div><div className="final-monogram" aria-hidden="true" dir="ltr">D10<span>AI</span></div></section>;
 }

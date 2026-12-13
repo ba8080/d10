@@ -1,105 +1,104 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import {
-  ArrowLeft, ArrowDown, Check, CircleCheck, Layers3, Move3D,
-  Pause, Play, ScanLine, ShieldCheck, Truck, Languages, CreditCard
-} from 'lucide-react';
-import { SALES_PAGE_URL, trackCheckout, WHATSAPP_ORDER_URL, trackWhatsAppOrder } from '../utils';
+import { useEffect, useRef, useState } from 'react';
+import { Languages, MessageCircle, Play, Rotate3D, ShieldCheck, Truck, CalendarCheck, X } from 'lucide-react';
+import { useSelectedPackage, getOrderWhatsAppUrl } from '../packages';
+import { trackWhatsAppOrder } from '../utils';
+import { OrderLink } from './OrderLink';
+import { ProductViewer } from './ProductViewer';
 
-const DeviceScene = lazy(() => import('./DeviceScene'));
+type Preview = 'film' | 'device';
+
+function DemoDialog({ mode, dismiss }: { mode: Preview; dismiss: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const isFilm = mode === 'film';
+  const [filmError, setFilmError] = useState(false);
+  useEffect(() => {
+    const panel = dialog.current!;
+    panel.showModal();
+    const close = () => panel.close();
+    window.addEventListener('hashchange', close);
+    return () => window.removeEventListener('hashchange', close);
+  }, []);
+
+  return <dialog ref={dialog} className={`product-dialog product-dialog--${mode}`}
+    aria-label={isFilm ? 'סרטון הדגמה של D10' : 'הדגמת מתאם D10'} onClose={dismiss}
+    onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
+    <div className="product-dialog-inner">
+      <button type="button" className="demo-close" aria-label="סגירת ההדגמה" onClick={() => dialog.current?.close()}>
+        <X size={20} aria-hidden="true" />
+      </button>
+      {isFilm && filmError && <div role="status" className="film-error">
+        <p>הסרטון לא נטען.</p>
+        <button type="button" onClick={() => setFilmError(false)}>נסו שוב</button>
+      </div>}
+      {isFilm && !filmError && <video controls playsInline autoPlay width="540" height="960"
+        src="/media/d10-demo.mp4" onError={() => setFilmError(true)}>
+        <track kind="captions" srcLang="he" label="עברית" src="/media/d10-he.vtt" />
+        <a href="/media/d10-demo.mp4">פתיחת הסרטון</a>
+      </video>}
+      {!isFilm && <ProductViewer />}
+      <div className="demo-order">
+        <OrderLink className="store-order" onClick={() => dialog.current?.close()} />
+      </div>
+    </div>
+  </dialog>;
+}
 
 export function Hero() {
-  const [exploded, setExploded] = useState(false);
-  const [scanning, setScanning] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (!scanning) return;
-    const started = performance.now();
-    const timer = window.setInterval(() => {
-      const next = Math.min(100, Math.round((performance.now() - started) / 40));
-      setProgress(next);
-      if (next === 100) setScanning(false);
-    }, 80);
-    return () => window.clearInterval(timer);
-  }, [scanning]);
-
-  return (
-    <>
-      <section className="studio-hero" aria-labelledby="hero-title">
-        <div className="shell studio-hero-layout">
-          <div className="studio-hero-copy">
-            <span className="studio-eyebrow"><span className="studio-eyebrow-dot" /> הרבה יותר מסורק תקלות</span>
-            <h1 id="hero-title">נורת תקלה נדלקה?<br /><span>עכשיו יש תשובות.</span></h1>
-            <p className="studio-hero-lead">
-              D10 AI מסביר לא רק מה קוד התקלה אומר, אלא גם למה הוא יכול להופיע, איך מתקדמים לתיקון וכמה זה עשוי לעלות. בנוסף תוכלו לחפש מוסכים קרובים, לעקוב אחר טיפולים ולראות נתוני רכב — הכול בעברית.
-            </p>
-            <div className="studio-hero-buttons">
-              <a className="studio-button studio-button-primary" href={SALES_PAGE_URL} onClick={() => trackCheckout(299)}>להזמנה — ₪299 <ArrowLeft size={18} aria-hidden="true" /></a>
-              <a className="studio-button studio-button-secondary" href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" onClick={trackWhatsAppOrder}>להזמנה בוואטסאפ</a>
-            </div>
-            <p className="studio-hero-trust">🚚 משלוח חינם עד הבית תוך 3–4 ימי עסקים · ↩️ 14 יום לביטול העסקה · <a href="#pricing">חבילות לכמה רכבים</a></p>
-            <div className="studio-hero-offer">
-              <strong dir="ltr">₪299</strong>
-              <span>מתאם + מנוי Pro לשנה<br /><b>לאחר שנה: המשך לבחירתך בכ־20 ₪ לחודש.</b></span>
-            </div>
-            <p className="studio-hero-fit">✓ מתאים כמעט לכל רכב משנת 2004 ואילך (שקע OBD-II) · <a href="https://wa.me/972552674465" target="_blank" rel="noopener noreferrer">לא בטוחים? שאלו בוואטסאפ</a></p>
+  const [preview, setPreview] = useState<Preview | null>(null);
+  const { selected } = useSelectedPackage();
+  return <>
+    <section className="store-hero" aria-labelledby="hero-title">
+      <div className="store-layout shell">
+        <div className="store-title">
+          <p className="engine-light">
+            <svg viewBox="0 0 26 22" width="25" height="23" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M1 9v8m0-4h3m0-4v8h3l2 3h9v-5h2l2 2h3V8h-3l-2 2h-2V7l-2-2H8L6 9H4M10 5V1h4m-7 0h4" />
+            </svg>
+            נדלקה נורת מנוע?
+          </p>
+          <h1 id="hero-title">מחברים פעם אחת.<br /><span>מגיעים מוכנים למוסך.</span></h1>
+        </div>
+        <div className="store-product">
+          <img src="/images/d10-hero.jpg" fetchPriority="high" width="1536" height="1024"
+            alt="מתאם D10 AI שמתחבר לשקע האבחון ברכב" />
+          <button type="button" className="inspect-device" aria-haspopup="dialog" onClick={() => setPreview('device')}>
+            <Rotate3D size={19} aria-hidden="true" />תצוגת <bdi dir="ltr">360°</bdi>
+          </button>
+        </div>
+        <div className="store-offer">
+          <p className="store-intro">מתאם <bdi>D10</bdi> נשאר מחובר לרכב. כשהרכב חונה, סורקים מהטלפון ומקבלים הסבר בעברית על התקלה והערכת מחיר לתיקון.</p>
+          <p className="store-contents">
+            {selected.quantity === 1 ? 'מתאם + מנוי Pro לשנה' : selected.description} <span>·</span> ללא חידוש אוטומטי
+          </p>
+          <div className="store-actions">
+            <OrderLink className="store-order" />
+            <button className="store-film" type="button" aria-haspopup="dialog" onClick={() => setPreview('film')}>
+              <Play size={16} fill="currentColor" aria-hidden="true" />
+              <span>צפו בהדגמה</span> <bdi dir="ltr">0:27</bdi>
+            </button>
           </div>
-
-          <div className="studio-device-card">
-            <div className="studio-device-top">
-              <div className="studio-device-brand" dir="ltr"><strong>D10</strong><span>AI</span></div>
-              <span className="studio-device-edition">YOUR CAR, DECODED.</span>
-            </div>
-            <div className="studio-device-viewer">
-              <Suspense fallback={<div className="studio-device-loading" role="status"><span />טוענים את הדגם התלת־ממדי…</div>}>
-                <DeviceScene exploded={exploded} scanning={scanning} paused={paused} onReady={() => setReady(true)} />
-              </Suspense>
-            </div>
-            <div className="studio-device-bottom">
-              <div className="studio-device-hint"><Move3D size={16} aria-hidden="true" /><span>{ready ? 'גררו את המתאם לסיבוב 360°' : 'המחשת מוצר אינטראקטיבית'}</span></div>
-              <button type="button" className="studio-motion-button" onClick={() => setPaused(value => !value)} aria-label={paused ? 'הפעלת תנועת המודל' : 'עצירת תנועת המודל'} aria-pressed={paused}>
-                {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-              </button>
-            </div>
-            <div className="studio-device-controls" aria-label="התנסות בדגם המוצר">
-              <button type="button" disabled={!ready} aria-pressed={exploded} onClick={() => setExploded(value => !value)}>
-                <Layers3 size={17} aria-hidden="true" /> {exploded ? 'סגירת המכשיר' : 'לגלות מה בפנים'}
-              </button>
-              <button type="button" disabled={!ready || scanning} onClick={() => { setProgress(0); setScanning(true); }}>
-                {progress === 100 && !scanning ? <CircleCheck size={17} aria-hidden="true" /> : <ScanLine size={17} aria-hidden="true" />}
-                {scanning ? 'סריקה לדוגמה ' + progress + '%' : progress === 100 ? 'סריקה הושלמה · נסו שוב' : 'הדגמת סריקה'}
-              </button>
-            </div>
-            <div className="studio-demo-caption" aria-live="polite">
-              <span>{exploded ? 'המבנה הפנימי הוא להמחשה בלבד.' : 'המחשה תלת־ממדית של המוצר. הסריקה היא הדגמה בלבד.'}</span>
-              <span className="studio-demo-progress" aria-hidden="true"><span style={{ width: progress + '%' }} /></span>
-            </div>
+          <div className="store-help">
+            <a href="#compatibility">מתאים לרכב שלי?</a>
+            <a href={getOrderWhatsAppUrl(selected)} onClick={trackWhatsAppOrder} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={16} aria-hidden="true" /> הזמנה בוואטסאפ
+            </a>
           </div>
         </div>
-        <div className="shell studio-trust">
-          <div><Check size={16} aria-hidden="true" /><span>Pro כלול לשנה</span></div>
-          <div><Check size={16} aria-hidden="true" /><span>אפליקציה בעברית</span></div>
-          <div><Check size={16} aria-hidden="true" /><span>משלוח חינם</span></div>
-          <div><Check size={16} aria-hidden="true" /><span>שנה אחריות</span></div>
-        </div>
-      </section>
-      <section className="studio-benefits" aria-label="היתרונות של D10">
-        <div className="shell studio-benefits-grid">
-          {[
-            { Icon: Languages, name: 'פשוט להבין', detail: 'מונחים ברורים בעברית' },
-            { Icon: CreditCard, name: 'Pro לשנה', detail: 'כלול במחיר המתאם' },
-            { Icon: Truck, name: 'עד הדלת', detail: 'משלוח חינם בישראל' },
-            { Icon: ShieldCheck, name: 'קונים בביטחון', detail: 'שנה אחריות על פגמי ייצור' }
-          ].map(({ Icon, name, detail }) => (
-            <div className="studio-benefit" key={name}>
-              <span className="studio-benefit-icon"><Icon size={22} strokeWidth={1.65} aria-hidden="true" /></span>
-              <span><strong>{name}</strong><small>{detail}</small></span>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
-  );
+      </div>
+    </section>
+    <section className="studio-benefits" aria-label="מה כלול בהזמנה">
+      <div className="shell studio-benefits-grid">
+        {[
+          { Icon: Truck, name: 'משלוח חינם עד הבית', detail: 'תוך 3–4 ימי עסקים' },
+          { Icon: CalendarCheck, name: 'Pro לשנה', detail: 'ללא חיוב אוטומטי בהמשך' },
+          { Icon: ShieldCheck, name: 'שנה אחריות', detail: 'על פגמי ייצור במתאם' },
+          { Icon: Languages, name: 'אפליקציה בעברית', detail: 'הסברים בשפה פשוטה' }
+        ].map(({ Icon, name, detail }) => <div className="studio-benefit" key={name}>
+          <span className="studio-benefit-icon"><Icon size={24} strokeWidth={1.75} aria-hidden="true" /></span>
+          <span><strong>{name}</strong><small>{detail}</small></span>
+        </div>)}
+      </div>
+    </section>
+    {preview && <DemoDialog mode={preview} dismiss={() => setPreview(null)} />}
+  </>;
 }
