@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Accessibility, ArrowLeft, Check, ChevronLeft, Facebook, Instagram, Mail, Menu, MessageCircle, RotateCcw, X } from 'lucide-react';
-import { getStoredConsent, setAnalyticsConsent, SALES_PAGE_URL, trackCheckout } from '../utils';
+import { OrderLink } from './OrderLink';
+import { useSelectedPackage } from '../packages';
+import { getStoredConsent, setAnalyticsConsent } from '../utils';
 import '../chrome.css';
 
 const navigation = [
-  ['#features', 'למה D10'],
+  ['#features', 'האפליקציה'],
   ['#how', 'איך זה עובד'],
-  ['#compatibility', 'בדיקת תאימות'],
-  ['#pricing', 'החבילות שלנו'],
+  ['#pricing', 'חבילות ומחירים'],
+  ['#compatibility', 'התאמה לרכב'],
   ['#faq', 'שאלות נפוצות'],
 ] as const;
 
@@ -47,7 +49,6 @@ export function Header() {
       main?.focus({ preventScroll: true });
       main?.scrollIntoView({ behavior: 'instant', block: 'start' });
     }}>דילוג לתוכן הראשי</a>
-    <div className="sc-announcement" dir="rtl">משלוח חינם עד הבית <span aria-hidden="true">·</span> מתאם + Pro לשנה ב־299 ₪</div>
     <header className="sc-header" dir="rtl">
       <div className="shell sc-header-inner">
         <a href="#home" className="sc-brand-link" aria-label="D10 — לעמוד הבית" onClick={() => setOpen(false)}><Wordmark /></a>
@@ -55,7 +56,8 @@ export function Header() {
           {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="sc-header-actions">
-          <a className="sc-purchase-link" href="#pricing" onClick={() => setOpen(false)}>לרכישת D10 <ArrowLeft size={16} aria-hidden="true" /></a>
+          <a className="sc-purchase-link" href="#pricing" onClick={() => setOpen(false)}>לרכישה <ArrowLeft size={16} aria-hidden="true" /></a>
+          <AccessibilityControls onOpen={() => setOpen(false)} />
           <button ref={toggleRef} className="sc-menu-toggle" aria-label={open ? 'סגירת תפריט הניווט' : 'פתיחת תפריט הניווט'} aria-expanded={open} aria-controls="sc-mobile-navigation" onClick={() => setOpen(value => !value)}>
             {open ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
           </button>
@@ -160,22 +162,33 @@ export function ConsentBanner() {
 }
 
 export function MobilePurchaseBar({ hidden = false }: { hidden?: boolean }) {
-  const [scrolled, setScrolled] = useState(false);
-  const visible = scrolled && !hidden;
+  const { selected } = useSelectedPackage();
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 650);
+    const hero = document.querySelector('.store-actions');
+    const checkout = document.querySelector('.ps-checkout-button');
+    if (hidden || !hero || !checkout) return;
+    const update = () => {
+      const order = checkout.getBoundingClientRect();
+      setVisible(hero.getBoundingClientRect().bottom < 68 &&
+        (order.top >= window.innerHeight || order.bottom <= 68));
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [hidden]);
   useEffect(() => {
-    document.body.classList.toggle('sc-purchase-visible', visible);
+    document.body.classList.toggle('sc-purchase-visible', visible && !hidden);
     return () => document.body.classList.remove('sc-purchase-visible');
-  }, [visible]);
-  if (!visible) return null;
-  return <aside className="sc-mobile-purchase" aria-label="בחירת חבילה" dir="rtl">
-    <div className="sc-mobile-price"><strong dir="ltr">₪299</strong><span>מתאם + Pro לשנה</span></div>
-    <a className="sc-purchase-link" href={SALES_PAGE_URL} onClick={() => trackCheckout(299)}>להזמנה <ArrowLeft size={16} aria-hidden="true" /></a>
+  }, [visible, hidden]);
+  if (!visible || hidden) return null;
+  return <aside className="sc-mobile-purchase" aria-label="הזמנת החבילה" dir="rtl">
+    <div className="sc-mobile-price"><strong dir="ltr">₪{selected.price}</strong><span>{selected.title} + Pro לשנה</span></div>
+    <OrderLink className="sc-purchase-link" compact />
   </aside>;
 }
 
@@ -198,7 +211,7 @@ function readAccessibilityPreferences(): AccessibilityPreferences {
   return preferences;
 }
 
-export function AccessibilityControls() {
+function AccessibilityControls({ onOpen }: { onOpen: () => void }) {
   const [open, setOpen] = useState(false);
   const [preferences, setPreferences] = useState(readAccessibilityPreferences);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -218,12 +231,22 @@ export function AccessibilityControls() {
     if (!open) return;
     panelRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
     const onKeydown = (event: KeyboardEvent) => { if (event.key === 'Escape') close(); };
+    const onOutside = (event: Event) => {
+      const target = event.target as Node;
+      if (!panelRef.current?.contains(target) && !triggerRef.current?.contains(target)) setOpen(false);
+    };
     window.addEventListener('keydown', onKeydown);
-    return () => window.removeEventListener('keydown', onKeydown);
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
+    return () => {
+      window.removeEventListener('keydown', onKeydown);
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
+    };
   }, [open]);
 
   return <div className="sc-accessibility" dir="rtl">
-    <button ref={triggerRef} className="sc-accessibility-trigger" aria-label="אפשרויות נגישות" aria-expanded={open} aria-controls="sc-accessibility-panel" onClick={() => setOpen(value => !value)}><Accessibility size={21} aria-hidden="true" /></button>
+    <button ref={triggerRef} className="sc-accessibility-trigger" aria-label="אפשרויות נגישות" aria-expanded={open} aria-controls="sc-accessibility-panel" onClick={() => { onOpen(); setOpen(value => !value); }}><Accessibility size={21} aria-hidden="true" /></button>
     {open && <div ref={panelRef} id="sc-accessibility-panel" className="sc-accessibility-panel" role="region" aria-labelledby="sc-accessibility-title">
       <div className="sc-accessibility-heading"><h2 id="sc-accessibility-title">אפשרויות נגישות</h2><button onClick={close} aria-label="סגירת אפשרויות הנגישות"><X size={18} aria-hidden="true" /></button></div>
       <div className="sc-accessibility-options">
