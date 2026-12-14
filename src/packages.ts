@@ -42,6 +42,6 @@ function selectPackage(id: string) {
 }
 
 export function useSelectedPackage() {
-  const selected = useSyncExternalStore(subscribe, () => selection);
+  const selected = useSyncExternalStore(subscribe, () => selection, () => packages[0]);
   return { selected, selectPackage };
 }

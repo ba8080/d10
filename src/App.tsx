@@ -5,13 +5,14 @@ import { CompatibilitySection, PurchaseSection, FAQSection } from './components/
 import { PrivacyPolicy, TermsOfUse, AccessibilityStatement, ReturnsCancellationPolicy } from './components/LegalPages';
 import { initializeAnalytics } from './utils';
 import { Hero } from './components/TechHero';
+import { AllFeatures } from './components/AllFeatures';
 import { useScrollReveal } from './useScrollReveal';
 
 const legalPages = { privacy: PrivacyPolicy, terms: TermsOfUse, accessibility: AccessibilityStatement, returns: ReturnsCancellationPolicy };
 const titles: Record<string, string> = { privacy: 'מדיניות פרטיות', terms: 'תנאי שימוש', accessibility: 'הצהרת נגישות', returns: 'ביטולים והחזרות' };
 
 export default function App() {
-  const [hash, setHash] = useState(() => window.location.hash.slice(1));
+  const [hash, setHash] = useState(() => typeof window === 'undefined' ? '' : window.location.hash.slice(1));
   useScrollReveal(hash);
   const LegalContent = Object.hasOwn(legalPages, hash) ? legalPages[hash as keyof typeof legalPages] : undefined;
   useEffect(() => {
@@ -40,6 +41,7 @@ export default function App() {
       {LegalContent ? <LegalContent /> : <>
         <Hero />
         <ProductExperience />
+        <AllFeatures />
         <HowItWorks />
         <PurchaseSection />
         <CompatibilitySection />

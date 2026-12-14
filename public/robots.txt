@@ -1,4 +1,38 @@
 User-agent: *
 Allow: /
+Disallow: /thanks/
+
+# AI search and assistant crawlers are welcome
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /thanks/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /thanks/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /thanks/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /thanks/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /thanks/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /thanks/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /thanks/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /thanks/
 
 Sitemap: https://www.d10.store/sitemap.xml

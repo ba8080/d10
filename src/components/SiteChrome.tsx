@@ -84,10 +84,17 @@ export function Footer() {
         </div>
         <div className="sc-footer-column">
           <h2>להכיר את D10</h2>
-          <a href="#features">מה מקבלים</a>
+          <a href="#capabilities">כל היכולות</a>
           <a href="#compatibility">חיבור לרכב ולטלפון</a>
           <a href="#pricing">בחירת חבילה</a>
           <a href="#faq">שאלות נפוצות</a>
+        </div>
+        <div className="sc-footer-column">
+          <h2>מדריכים</h2>
+          <a href="/guides/check-engine-light/">נדלקה נורת מנוע</a>
+          <a href="/guides/odometer-rollback/">בדיקת זיוף קילומטראז'</a>
+          <a href="/guides/used-car-check/">לפני שקונים רכב יד שנייה</a>
+          <a href="/guides/obd2-adapter/">איך לבחור מתאם OBD2</a>
         </div>
         <div className="sc-footer-column">
           <h2>כאן בשבילכם</h2>

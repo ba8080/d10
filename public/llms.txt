@@ -1,0 +1,22 @@
+# D10 AI
+
+> D10 AI (d10.store) is an Israeli OBD-II car diagnostics product: a small Bluetooth adapter that stays plugged into the car's diagnostic port, plus a Hebrew-language app for iPhone and Android. It explains fault codes in plain Hebrew, estimates repair costs, suggests nearby garages, shows live vehicle data, warns before the car battery is about to die, and helps detect odometer (mileage) rollback by cross-checking data read from the car against Israeli Ministry of Transport open vehicle data.
+
+Key facts:
+- Market: Israel. Language: Hebrew (app also supports English).
+- Price: 299 ILS for the adapter + 1 year of Pro, free shipping, delivered within 3–4 business days, no automatic renewal. After the first year, Pro is about 20 ILS/month (optional).
+- Packages of 1, 3 and 4 adapters are available.
+- Works with cars that have an OBD-II port (most cars sold in Israel since about 2004). Available data varies by make, model and year.
+- One-year warranty on manufacturing defects. Orders via the website (HYP secure checkout) or WhatsApp.
+- D10 provides information and is not a substitute for a professional inspection.
+- Contact: support@d10.store, WhatsApp +972-55-267-4465. Instagram @d10_ai.
+
+## Product
+- [Home page, packages and FAQ](https://www.d10.store/): what D10 does, pricing, compatibility, FAQ (Hebrew)
+- [Terms of sale](https://www.d10.store/terms/): shipping, cancellation, warranty, Pro subscription (Hebrew)
+
+## Guides (Hebrew)
+- [How to check for odometer rollback on a used car in Israel](https://www.d10.store/guides/odometer-rollback/)
+- [Check engine light: what it means and what to do](https://www.d10.store/guides/check-engine-light/)
+- [What to check before buying a used car](https://www.d10.store/guides/used-car-check/)
+- [How to choose an OBD2 adapter (including for iPhone)](https://www.d10.store/guides/obd2-adapter/)

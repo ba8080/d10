@@ -23,7 +23,7 @@
 .sc-skip-link { position: fixed; top: 8px; right: 16px; padding: 12px 20px; background: #c8ff82; color: #10170b; z-index: 2000; border-radius: 5px; transform: translateY(-150%); text-decoration: none; font-weight: 700; }
 .sc-skip-link:focus { transform: translateY(0); }
 .sc-footer { padding: 65px 0 28px; color: #eef3f8; background: radial-gradient(ellipse at 50% 0, rgba(169,155,255,.05), transparent 60%), #06070b; border-top: 1px solid rgba(170,190,220,.14); }
-.sc-footer-main { display: grid; grid-template-columns: 1.35fr 1fr 1.15fr; gap: 70px; padding-bottom: 52px; }
+.sc-footer-main { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 56px; padding-bottom: 52px; }
 .sc-footer-brand p { font-size: 14px; line-height: 1.75; margin: 19px 0 20px; color: #96a2b4; }
 .sc-social-links { display: flex; gap: 8px; }
 .sc-social-links a { width: 36px; height: 36px; border: 1px solid rgba(170,190,220,.18); display: grid; place-items: center; border-radius: 50%; color: #a9b2c2; background: rgba(170,190,220,.025); transition: background .18s, color .18s, border-color .18s, transform .18s; }
