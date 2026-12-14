@@ -1,5 +1,5 @@
 import { MessageCircle, ShieldCheck, Languages, Wrench } from 'lucide-react';
-import { WHATSAPP_ORDER_URL, trackWhatsAppOrder } from '../utils';
+import { WHATSAPP_NUMBER } from '../packages';
 
 /**
  * Real customer reviews only. Add an entry only with the reviewer's permission.
@@ -37,12 +37,12 @@ export function MadeInIsraelSection() {
       <div className="ts-inner">
         <p className="ts-kicker">מי אנחנו</p>
         <h2 id="ts-about-title">פותח בישראל, על ידי מהנדסים ישראלים</h2>
-        <p className="ts-lead">בנינו את D10 כי נמאס לנו לעמוד מול נורה דולקת בלי לדעת אם זה כלום או משהו רציני, ולהגיע למוסך בלי להבין מה אומרים לנו. המטרה פשוטה: שכל נהג יבין מה קורה לרכב שלו, בעברית, לפני שהוא משלם.</p>
+        <p className="ts-lead">גם אנחנו מכירים את הרגע שבו נדלקת נורה ולא ברור מה לשאול במוסך. פיתחנו את D10 כדי שכל נהג יוכל לקרוא בעברית מה מחשב הרכב זיהה ולהבין מה כדאי לברר לפני שמאשרים תיקון.</p>
         <ul className="ts-points">
           <li><Languages size={20} aria-hidden="true" /><span><b>בעברית ולשוק הישראלי</b> — הסברים, הערכות עלות ומוסכים בארץ.</span></li>
-          <li><Wrench size={20} aria-hidden="true" /><span><b>מידע, לא מכירה</b> — אנחנו לא מוסך ולא מרוויחים מהתיקון שלכם.</span></li>
-          <li><ShieldCheck size={20} aria-hidden="true" /><span><b>בלי סיכון</b> — משלוח חינם, 14 יום לביטול העסקה ושנה אחריות על המתאם.</span></li>
-          <li><MessageCircle size={20} aria-hidden="true" /><span><b>אנשים אמיתיים עונים</b> — <a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" onClick={trackWhatsAppOrder}>כתבו לנו בוואטסאפ</a> ונחזור אליכם.</span></li>
+          <li><Wrench size={20} aria-hidden="true" /><span><b>מידע לפני התיקון.</b> אנחנו לא מרוויחים מהתיקון שלכם.</span></li>
+          <li><ShieldCheck size={20} aria-hidden="true" /><span><b>אחריות לשנה</b> על פגמי ייצור במתאם. <a href="/returns/">תנאי ביטול והחזרה</a></span></li>
+          <li><MessageCircle size={20} aria-hidden="true" /><span><b>תמיכה בעברית</b> <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">כתבו לנו בוואטסאפ</a> ונחזור אליכם.</span></li>
         </ul>
       </div>
     </section>

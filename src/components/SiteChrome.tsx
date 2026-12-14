@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Accessibility, ArrowLeft, Check, ChevronLeft, Facebook, Instagram, Mail, Menu, MessageCircle, RotateCcw, X } from 'lucide-react';
+import { Accessibility, Share2, Check, ChevronLeft, Facebook, Instagram, Mail, Menu, MessageCircle, RotateCcw, X } from 'lucide-react';
 import { OrderLink } from './OrderLink';
 import { useSelectedPackage } from '../packages';
 import { getStoredConsent, setAnalyticsConsent } from '../utils';
@@ -51,12 +51,12 @@ export function Header() {
     }}>דילוג לתוכן הראשי</a>
     <header className="sc-header" dir="rtl">
       <div className="shell sc-header-inner">
-        <a href="#home" className="sc-brand-link" aria-label="D10 — לעמוד הבית" onClick={() => setOpen(false)}><Wordmark /></a>
+        <a href="#home" className="sc-brand-link" onClick={() => setOpen(false)}><Wordmark /><span className="sc-visually-hidden"> — לעמוד הבית</span></a>
         <nav className="sc-desktop-nav" aria-label="ניווט ראשי">
           {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="sc-header-actions">
-          <a className="sc-purchase-link" href="#pricing" onClick={() => setOpen(false)}>לרכישה <ArrowLeft size={16} aria-hidden="true" /></a>
+          <OrderLink className="sc-purchase-link" onClick={() => setOpen(false)} />
           <AccessibilityControls onOpen={() => setOpen(false)} />
           <button ref={toggleRef} className="sc-menu-toggle" aria-label={open ? 'סגירת תפריט הניווט' : 'פתיחת תפריט הניווט'} aria-expanded={open} aria-controls="sc-mobile-navigation" onClick={() => setOpen(value => !value)}>
             {open ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
@@ -75,22 +75,27 @@ export function Footer() {
     <div className="shell">
       <div className="sc-footer-main">
         <div className="sc-footer-brand">
-          <a href="#home" className="sc-brand-link" aria-label="D10 — לעמוד הבית"><Wordmark /></a>
+          <a href="#home" className="sc-brand-link"><Wordmark /><span className="sc-visually-hidden"> — לעמוד הבית</span></a>
           <p>המידע של הרכב.<br />עכשיו בעברית פשוטה.</p>
           <div className="sc-social-links">
             <a href="https://www.instagram.com/d10_ai/" target="_blank" rel="noopener noreferrer" aria-label="D10 באינסטגרם — נפתח בחלון חדש"><Instagram size={18} aria-hidden="true" /></a>
             <a href="https://www.facebook.com/d10ai" target="_blank" rel="noopener noreferrer" aria-label="D10 בפייסבוק — נפתח בחלון חדש"><Facebook size={18} aria-hidden="true" /></a>
           </div>
+          <a className="sc-share" target="_blank" rel="noopener noreferrer"
+            href={`https://wa.me/?text=${encodeURIComponent('מתאם D10 לאבחון תקלות ברכב בעברית https://www.d10.store/')}`}>
+            <Share2 size={17} aria-hidden="true" />שיתוף בוואטסאפ
+          </a>
         </div>
         <div className="sc-footer-column">
           <h2>להכיר את D10</h2>
+          <a href="#about">מי אנחנו</a>
           <a href="#capabilities">כל היכולות</a>
-          <a href="#compatibility">חיבור לרכב ולטלפון</a>
+          <a href="#compatibility">מפרט טכני והתאמה לרכב</a>
           <a href="#pricing">בחירת חבילה</a>
           <a href="#faq">שאלות נפוצות</a>
         </div>
         <div className="sc-footer-column">
-          <h2>מדריכים</h2>
+          <h2><a href="/guides/">מדריכים לנהגים</a></h2>
           <a href="/guides/check-engine-light/">נדלקה נורת מנוע</a>
           <a href="/guides/odometer-rollback/">בדיקת זיוף קילומטראז'</a>
           <a href="/guides/used-car-check/">לפני שקונים רכב יד שנייה</a>
@@ -100,16 +105,16 @@ export function Footer() {
           <h2>כאן בשבילכם</h2>
           <a href="https://wa.me/972552674465" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" /> דברו איתנו בוואטסאפ</a>
           <a href="mailto:support@d10.store"><Mail size={16} aria-hidden="true" /><span dir="ltr">support@d10.store</span></a>
-          <p>נשמח לעזור בהזמנה ובחיבור לרכב.</p>
+          <a href="mailto:support@d10.store?subject=בקשה%20למחיקת%20מידע">בקשה למחיקת מידע</a>
         </div>
       </div>
       <div className="sc-footer-bottom">
         <small>© {new Date().getFullYear()} D10. כל הזכויות שמורות.</small>
         <nav className="sc-legal-links" aria-label="מידע משפטי ופרטיות">
-          <a href="#privacy">מדיניות פרטיות</a>
+          <a href="/privacy/">מדיניות פרטיות</a>
           <a href="/terms/">תקנון ותנאי שימוש</a>
-          <a href="#returns">ביטולים והחזרות</a>
-          <a href="#accessibility">נגישות</a>
+          <a href="/returns/">ביטולים והחזרות</a>
+          <a href="/accessibility/">נגישות</a>
           <button onClick={() => window.dispatchEvent(new CustomEvent('d10:privacy-settings'))}>העדפות עוגיות</button>
         </nav>
       </div>
@@ -118,12 +123,13 @@ export function Footer() {
 }
 
 export function ConsentBanner() {
-  const [visible, setVisible] = useState(() => getStoredConsent() === null);
+  const [visible, setVisible] = useState(false);
   const bannerRef = useRef<HTMLElement>(null);
   const firstButtonRef = useRef<HTMLButtonElement>(null);
   const reopenTriggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    setVisible(getStoredConsent() === null);
     const reopen = () => {
       reopenTriggerRef.current = document.activeElement as HTMLElement | null;
       setVisible(true);
@@ -160,7 +166,8 @@ export function ConsentBanner() {
   if (!visible) return null;
   return <section ref={bannerRef} className="sc-consent" aria-labelledby="sc-consent-title" dir="rtl">
     <h2 id="sc-consent-title" className="sc-visually-hidden">הפרטיות שלכם, הבחירה שלכם.</h2>
-    <p>נשתמש בעוגיות למדידה ולפרסום, באישורכם. <a href="#privacy">פרטיות</a></p>
+    <p>לאשר עוגיות למדידה ולפרסום?</p>
+    <a href="/privacy/">פרטיות</a>
     <div className="sc-consent-actions">
       <button ref={firstButtonRef} onClick={() => choose(true)}>אישור</button>
       <button onClick={() => choose(false)}>סירוב</button>
@@ -264,7 +271,7 @@ function AccessibilityControls({ onOpen }: { onOpen: () => void }) {
         {accessibilityOptions.map(([key, label]) => <button key={key} aria-pressed={preferences[key]} onClick={() => setPreferences(previous => ({ ...previous, [key]: !previous[key] }))}><span>{label}</span><span className="sc-accessibility-check" aria-hidden="true">{preferences[key] && <Check size={14} />}</span></button>)}
       </div>
       <button className="sc-accessibility-reset" onClick={() => setPreferences({ ...defaultPreferences })}><RotateCcw size={15} aria-hidden="true" />איפוס ההעדפות</button>
-      <a href="#accessibility" className="sc-accessibility-statement" onClick={() => setOpen(false)}>להצהרת הנגישות</a>
+      <a href="/accessibility/" className="sc-accessibility-statement" onClick={() => setOpen(false)}>להצהרת הנגישות</a>
     </div>}
   </div>;
 }

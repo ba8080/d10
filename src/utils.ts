@@ -37,7 +37,11 @@ export function getStoredConsent(): Consent {
 /** Marketing code loads only after consent, on the production store domain. */
 export function initializeAnalytics() {
   if (getStoredConsent() !== 'granted' || !analyticsAllowedHere()) return;
-  if (analyticsInitialized) { window.fbq?.('consent', 'grant'); return; }
+  if (analyticsInitialized) {
+    window.fbq?.('consent', 'grant');
+    window.ttq?.grantConsent?.();
+    return;
+  }
   if (!window.fbq) {
     const pixel: any = function (...args: unknown[]) {
       if (pixel.callMethod) pixel.callMethod(...args);
@@ -60,7 +64,10 @@ export function setAnalyticsConsent(granted: boolean) {
   sessionConsent = granted ? 'granted' : 'denied';
   try { localStorage.setItem('d10_cookie_consent', sessionConsent); } catch { /* In-memory preference remains effective. */ }
   if (granted) initializeAnalytics();
-  else window.fbq?.('consent', 'revoke');
+  else {
+    window.fbq?.('consent', 'revoke');
+    window.ttq?.revokeConsent?.();
+  }
 }
 export const trackCheckout = (value: number) => {
   if (getStoredConsent() !== 'granted' || !analyticsAllowedHere()) return;

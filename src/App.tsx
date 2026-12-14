@@ -2,19 +2,17 @@ import { useEffect, useState } from 'react';
 import { Header, Footer, ConsentBanner, MobilePurchaseBar } from './components/SiteChrome';
 import { ProductExperience, HowItWorks, FinalInvitation } from './components/ProductStory';
 import { CompatibilitySection, PurchaseSection, FAQSection } from './components/PurchaseSections';
-import { PrivacyPolicy, TermsOfUse, AccessibilityStatement, ReturnsCancellationPolicy } from './components/LegalPages';
+import { PrivacyPolicy, AccessibilityStatement, ReturnsCancellationPolicy } from './components/LegalPages';
 import { initializeAnalytics } from './utils';
 import { Hero } from './components/TechHero';
 import { AllFeatures } from './components/AllFeatures';
-import { useScrollReveal } from './useScrollReveal';
 import { ReviewsSection, MadeInIsraelSection } from './components/TrustSections';
 
-const legalPages = { privacy: PrivacyPolicy, terms: TermsOfUse, accessibility: AccessibilityStatement, returns: ReturnsCancellationPolicy };
-const titles: Record<string, string> = { privacy: 'מדיניות פרטיות', terms: 'תנאי שימוש', accessibility: 'הצהרת נגישות', returns: 'ביטולים והחזרות' };
+const legalPages = { privacy: PrivacyPolicy, accessibility: AccessibilityStatement, returns: ReturnsCancellationPolicy };
+const titles: Record<string, string> = { privacy: 'מדיניות פרטיות', accessibility: 'הצהרת נגישות', returns: 'ביטולים והחזרות' };
 
 export default function App() {
   const [hash, setHash] = useState(() => typeof window === 'undefined' ? '' : window.location.hash.slice(1));
-  useScrollReveal(hash);
   const LegalContent = Object.hasOwn(legalPages, hash) ? legalPages[hash as keyof typeof legalPages] : undefined;
   useEffect(() => {
     const update = () => setHash(window.location.hash.slice(1));
@@ -23,7 +21,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', update);
   }, []);
   useEffect(() => {
-    document.title = LegalContent ? `${titles[hash]} | D10 AI` : 'D10 AI | מחברים פעם אחת. מגיעים מוכנים למוסך.';
+    if (hash === 'terms') {
+      window.location.replace('/terms/');
+      return;
+    }
+    document.title = LegalContent ? `${titles[hash]} | D10 AI` : 'D10 AI | מתאם OBD2 לאבחון תקלות רכב בעברית';
     const frame = requestAnimationFrame(() => {
       if (LegalContent || !hash || hash === 'home') {
         window.scrollTo({ top: 0, behavior: 'instant' });
