@@ -534,3 +534,20 @@ body.sc-a11y-reduced-motion .studio-device-loading > span { animation: none; }
 .studio-hero-fit a { color: #0071e3; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
 .studio-hero-trust { margin: 10px 0 0; color: #424245; font-size: 13px; line-height: 1.7; }
 .studio-hero-trust a { color: #0071e3; text-decoration: underline; text-underline-offset: 3px; }
+.ts-section { padding: 64px 20px; background: #fff; }
+.ts-about { background: #f5f5f7; }
+.ts-inner { max-width: 880px; margin: 0 auto; }
+.ts-kicker { color: #ff7a00; font-weight: 700; font-size: 14px; margin: 0 0 8px; }
+.ts-section h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin: 0 0 16px; color: #1d1d1f; }
+.ts-lead { font-size: 18px; line-height: 1.7; color: #424245; margin: 0 0 24px; }
+.ts-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ts-points li { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.6; color: #424245; }
+.ts-points svg { color: #ff7a00; flex-shrink: 0; margin-top: 3px; }
+.ts-points b { color: #1d1d1f; }
+.ts-points a { color: #0071e3; }
+.ts-reviews { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ts-review { margin: 0; background: #f5f5f7; border-radius: 18px; padding: 20px; }
+.ts-review blockquote { margin: 0 0 10px; font-size: 17px; line-height: 1.6; color: #1d1d1f; }
+.ts-finding { font-size: 14px; color: #424245; margin: 0 0 10px; }
+.ts-review figcaption { font-size: 14px; color: #6e6e73; }
+.ts-pilot { color: #86868b; }

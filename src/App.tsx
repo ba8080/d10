@@ -7,6 +7,7 @@ import { initializeAnalytics } from './utils';
 import { Hero } from './components/TechHero';
 import { AllFeatures } from './components/AllFeatures';
 import { useScrollReveal } from './useScrollReveal';
+import { ReviewsSection, MadeInIsraelSection } from './components/TrustSections';
 
 const legalPages = { privacy: PrivacyPolicy, terms: TermsOfUse, accessibility: AccessibilityStatement, returns: ReturnsCancellationPolicy };
 const titles: Record<string, string> = { privacy: 'מדיניות פרטיות', terms: 'תנאי שימוש', accessibility: 'הצהרת נגישות', returns: 'ביטולים והחזרות' };
@@ -43,6 +44,8 @@ export default function App() {
         <ProductExperience />
         <AllFeatures />
         <HowItWorks />
+        <ReviewsSection />
+        <MadeInIsraelSection />
         <PurchaseSection />
         <CompatibilitySection />
         <FAQSection />
