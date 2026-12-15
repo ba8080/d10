@@ -10,7 +10,7 @@ export function OrderLink({ className, compact, onClick }: {
 }) {
   const { selected } = useSelectedPackage();
   const solo = selected.quantity === 1;
-  return <a className={className} href={solo ? SALES_PAGE_URL : '#order-summary'}
+  return <a className={className} href={solo ? SALES_PAGE_URL : '/#order-summary'}
     onClick={() => {
       onClick?.();
       if (solo) trackCheckout(selected.price);

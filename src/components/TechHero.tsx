@@ -60,8 +60,12 @@ export function Hero() {
           <h1 id="hero-title">מחברים פעם אחת.<br /><span>מגיעים מוכנים למוסך.</span></h1>
         </div>
         <div className="store-product">
-          <img src="/images/d10-hero.jpg" fetchPriority="high" width="1536" height="1024"
-            alt="מתאם D10 AI שמתחבר לשקע האבחון ברכב" />
+          <picture>
+            <source type="image/avif" sizes="(max-width: 840px) 100vw, min(82vw, 1332px)"
+              srcSet="/images/d10-660.avif 660w, /images/d10-1008.avif 1008w, /images/d10-1536.avif 1536w" />
+            <img src="/images/d10-hero.jpg" fetchPriority="high" width="1536" height="1024"
+              alt="מתאם D10 AI שמתחבר לשקע האבחון ברכב" />
+          </picture>
           <button type="button" className="inspect-device" aria-haspopup="dialog" onClick={() => setPreview('device')}>
             <Rotate3D size={19} aria-hidden="true" />תצוגת <bdi dir="ltr">360°</bdi>
           </button>
@@ -71,9 +75,9 @@ export function Hero() {
             <CircleCheck size={21} strokeWidth={2.3} aria-hidden="true" />
             <strong><VehicleCoverage /></strong>
           </p>
-          <p className="store-intro">משאירים את <bdi>D10</bdi> מחובר לשקע האבחון ברכב. בחניה סורקים בטלפון ומקבלים הסבר בעברית על התקלה והערכת מחיר לתיקון.</p>
+          <p className="store-intro">מתאם <bdi>D10</bdi> מחבר את הטלפון למחשב הרכב. בסריקה בחניה מקבלים הסבר בעברית על התקלה והערכת מחיר לתיקון.</p>
           <p className="store-contents">
-            {selected.quantity === 1 ? 'מתאם + מנוי Pro לשנה' : selected.description} <span>·</span> ללא חידוש אוטומטי
+            {selected.quantity === 1 ? 'מתאם + Pro לשנה' : selected.description} <span>·</span> משלוח חינם
           </p>
           <div className="store-actions">
             <OrderLink className="store-order" />
@@ -83,8 +87,8 @@ export function Hero() {
             </button>
           </div>
           <div className="store-help">
-            <a href="#compatibility">מידע לפי דגם</a>
-            <a href={getOrderWhatsAppUrl(selected)} onClick={trackWhatsAppOrder} target="_blank" rel="noopener noreferrer">
+            <a href="#features">לדו״ח לדוגמה</a>
+            <a className="store-whatsapp" href={getOrderWhatsAppUrl(selected)} onClick={trackWhatsAppOrder} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={16} aria-hidden="true" /> הזמנה בוואטסאפ
             </a>
           </div>

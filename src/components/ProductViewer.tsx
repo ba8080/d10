@@ -3,7 +3,7 @@ import { CircleCheck, Layers3, Move3D, Pause, Play, ScanLine } from 'lucide-reac
 
 function DevicePreviewFallback() {
   return <div className="preview-fallback" role="status">
-    <img src="/images/d10-hero.jpg" alt="מתאם D10 AI" />
+    <img loading="lazy" src="/images/d10-hero.jpg" width="1536" height="1024" alt="מתאם D10 AI" />
     <span>התצוגה התלת־ממדית לא נטענה. אפשר עדיין לנסות סריקה לדוגמה.</span>
   </div>;
 }

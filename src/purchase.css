@@ -89,9 +89,9 @@
 .ps-order-chat { min-height: 46px; margin-top: 6px; color: #005bbd; font-size: 15px; font-weight: 600; }
 .ps-order-chat:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ps-policies { gap: 18px; }
-.ps-order .ps-checkout-note, .ps-compatibility-form .ps-form-note { font-size: 13px; line-height: 1.55; color: #555e68; }
+.ps-order .ps-checkout-note, .ps-compatibility-form .ps-form-note { font-size: 16px; line-height: 1.55; color: #555e68; }
 .ps-order .ps-checkout-note { margin: 7px 0 11px; }
-.ps-policies .ps-returns-link { display: inline-flex; align-items: center; min-height: 36px; margin: 0; font-size: 13px; }
+.ps-policies .ps-returns-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 14px; }
 .ps-compatibility-form .ps-form-grid label { font-size: 14px; }
 .ps-compatibility-form .ps-form-grid :is(input, select) { font-size: 16px; }
 .ps-order-total { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0 25px; }
@@ -205,4 +205,18 @@
 }
 @media (max-width: 420px) {
   .ps-compatibility-form .ps-form-grid label:nth-child(n + 3) { grid-column: 1 / -1; }
+}
+
+.ps-form-grid .ps-port { grid-column: 1 / -1; }
+.ps-specs { margin: 0; }
+.ps-specs > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 1em; padding-block: 16px; border-bottom: 1px solid #dce3ed; }
+.ps-specs dt, .ps-request-ready h4 { font-weight: 700; color: #17293e; }
+.ps-specs dd, .ps-request-ready p { margin: 0; color: #445266; font-size: 16px; line-height: 1.55; }
+.ps-request-ready { background: #f1f6fd; padding: 18px; border-radius: 14px; text-align: start; }
+.ps-request-ready h4 { font-size: 18px; }
+.ps-request-ready p { margin-top: 8px; }
+.ps-request-ready a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; gap: 8px; margin-top: 8px; }
+.ps-order .ps-payment-info { color: #4b5666; font-size: 16px; line-height: 1.5; text-align: center; margin-block: 10px; }
+@media (max-width: 560px) {
+  .ps-specs > div { grid-template-columns: 1fr; gap: 4px; }
 }
