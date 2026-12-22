@@ -22,25 +22,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Copy CNAME to dist
-        run: cp public/CNAME dist/CNAME 2>/dev/null || cp CNAME dist/CNAME 2>/dev/null || true
+      # Storefront paused until explicitly resumed. Revert this commit to restore it.
+      # Keep every former URL unavailable, including the homepage and deep links.
+      - name: Prepare offline response only
+        run: |
+          mkdir "$RUNNER_TEMP/paused-pages"
+          cp offline/404.html public/CNAME "$RUNNER_TEMP/paused-pages/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ${{ runner.temp }}/paused-pages
 
   deploy:
     environment:
